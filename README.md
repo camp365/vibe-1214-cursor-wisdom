@@ -67,7 +67,7 @@ vibe-1214-cursor-wisdom/
 
 - 모바일 퍼스트, 최대폭 카드(`~34rem`) 중심 레이아웃
 - 480px 이상에서 액션 버튼 3열 배치
-- 키보드 접근: 네이티브 `<button>` + focus-visible 스타일
+- 키보드 접근: 네이티브 `<button>` + focus-visible 스타일, Enter/Space
 - skip-link, `aria-live` / `aria-label` / `aria-pressed`
 - `prefers-reduced-motion` 시 애니메이션 축소
 - 상태 메시지(`role="status"`)로 복사·공유·저장·삭제·테마 변경 피드백
@@ -117,6 +117,7 @@ npx serve .
 7. **문구 변경** — 푸터를 `© 2027 오늘의 명언. Made with 전종현 & Cursor`로, 저장 버튼을 **명언 추가**로 변경
 8. **GitHub 업로드** — `index.html`을 저장소 `camp365/vibe-1214-cursor-wisdom`에 반영
 9. **README 갱신** — 전체 작업 내용과 이력을 정리해 저장소에 반영
+10. **키보드 접근 수정** — Space 키로 버튼이 눌리지 않던 문제 해결
 
 ---
 

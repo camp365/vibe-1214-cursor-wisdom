@@ -312,17 +312,6 @@
     els.btnShare.addEventListener("click", shareQuote);
     els.form.addEventListener("submit", onFormSubmit);
     els.btnTheme?.addEventListener("click", toggleTheme);
-
-    // Enter/Space already activate native buttons; reinforce for clarity on keydown when focused
-    for (const btn of [els.btnNext, els.btnCopy, els.btnShare, els.btnTheme]) {
-      if (!btn) continue;
-      btn.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          // Let the browser fire click for buttons; only prevent Space scroll
-          if (event.key === " ") event.preventDefault();
-        }
-      });
-    }
   }
 
   function init() {
