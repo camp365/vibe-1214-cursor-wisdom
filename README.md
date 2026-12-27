@@ -5,6 +5,8 @@
 
 빌드 도구 없이 `index.html` / `style.css` / `app.js` 3파일만으로 동작합니다.
 
+- 저장소: [https://github.com/camp365/vibe-1214-cursor-wisdom](https://github.com/camp365/vibe-1214-cursor-wisdom)
+
 ---
 
 ## 파일 구조
@@ -19,9 +21,10 @@ vibe-1214-cursor-wisdom/
 
 | 파일 | 역할 |
 |------|------|
-| `index.html` | 시맨틱 구조, skip-link, 폼, 액션 버튼, 테마 버튼 |
+| `index.html` | 시맨틱 구조, skip-link, 폼, 액션 버튼, 테마 버튼, 푸터 |
 | `style.css` | 반응형 카드 레이아웃, `data-theme` 기반 라이트/다크, 페이드 인 |
-| `app.js` | 기본 명언 배열, 랜덤 표시, CRUD, 클립보드/공유, 테마 저장 |
+| `app.js` | 기본 명언 배열, 랜덤 표시, 사용자 명언 저장·삭제, 클립보드/공유, 테마 저장 |
+| `README.md` | 프로젝트 소개, 기능, 실행 방법, 작업 이력 |
 
 ---
 
@@ -29,36 +32,46 @@ vibe-1214-cursor-wisdom/
 
 ### 명언 표시
 - 기본 명언 **20개**를 로컬 배열로 보관
+- 첫 로드 시에도 명언 1개를 바로 표시
 - **다음 명언** 클릭 시 난수로 선택 (연속 동일 항목 완화)
 - 문구 변경 시 **페이드 인** 애니메이션
 
 ### 사용자 명언 관리
-- 문구·저자 입력 후 **명언 저장**
-- 빈 입력 방지(간단한 유효성 검사)
+- 문구·저자 입력 후 **명언 추가**
+- 빈 입력 방지(간단한 유효성 검사, 공백 트리밍)
+- 문구 최대 280자, 저자 최대 80자
 - 저장 목록 표시 및 **삭제**
 - `localStorage` 키: `geulbit-custom-quotes`
 - 저장한 명언은 기본 명언과 함께 랜덤 풀에 포함
 
 ### 복사 · 공유
+- 복사·공유 형식: `"문구" — 저자`
 - **클립보드 복사**: Clipboard API (미지원/비보안 컨텍스트 시 `execCommand` 폴백)
 - **공유하기**: Web Share API → 없거나 실패 시 트위터(X) intent 링크로 대체
+- 사용자가 공유를 취소하면 취소 메시지만 표시
 
 ### 테마
 - 헤더 우측 **다크 / 라이트** 토글 버튼
 - `html[data-theme="light|dark"]` 로 스타일 전환
-- 선택값 `localStorage` 키: `geulbit-theme` 에 저장
-- 저장값이 없으면 OS `prefers-color-scheme` 따름
+- 처음 접속하면 OS `prefers-color-scheme` 설정을 따름
+- 적용된 테마를 `localStorage` 키 `geulbit-theme` 에 저장해 다음 접속에도 유지
 - `<head>` 인라인 스크립트로 첫 페인트 전 테마 적용 (깜빡임 완화)
+- 버튼 라벨·`aria-label`·`aria-pressed`가 현재 테마에 맞춰 갱신
+
+### 푸터
+- `© 2027 오늘의 명언. Made with 전종현 & Cursor`
 
 ---
 
 ## UI / UX · 접근성
 
 - 모바일 퍼스트, 최대폭 카드(`~34rem`) 중심 레이아웃
-- 키보드 접근: 네이티브 `<button>` + focus-visible 스타일, Enter/Space
+- 480px 이상에서 액션 버튼 3열 배치
+- 키보드 접근: 네이티브 `<button>` + focus-visible 스타일
 - skip-link, `aria-live` / `aria-label` / `aria-pressed`
 - `prefers-reduced-motion` 시 애니메이션 축소
-- 상태 메시지(`role="status"`)로 복사·저장·테마 변경 피드백
+- 상태 메시지(`role="status"`)로 복사·공유·저장·삭제·테마 변경 피드백
+- Newsreader(명언), Manrope(UI) 폰트 사용
 
 ---
 
@@ -86,20 +99,24 @@ npx serve .
 | 항목 | 내용 |
 |------|------|
 | 스택 | HTML · CSS · Vanilla JavaScript |
-| 저장소 | `localStorage` (명언, 테마) |
+| 저장소 | `localStorage` (명언 `geulbit-custom-quotes`, 테마 `geulbit-theme`) |
 | 폰트 | Newsreader(명언), Manrope(UI) — Google Fonts |
 | 테마 | `data-theme` + CSS 변수 |
-| 배포 | 정적 호스팅(GitHub Pages, Netlify, Cloudflare Pages 등)에 3파일 업로드 |
+| 배포 방법 | 정적 호스팅(GitHub Pages, Netlify, Cloudflare Pages 등)에 파일 업로드 |
 
 ---
 
-## 개발 흐름 (참고)
+## 작업 이력
 
-1. 워크스페이스 생성 및 3파일 스캐폴드
-2. 하드코딩 명언 배열 · 랜덤 로직 · localStorage CRUD
-3. 복사 / 공유 유틸 추가
-4. 라이트·다크 테마 토글 추가
-5. 모바일·접근성 점검 후 배포
+1. **3파일 스캐폴드** — `index.html` / `style.css` / `app.js` 반응형·접근성 기본 구조 작성
+2. **명언 로직** — 기본 20개 배열, 난수 선택, 페이드 인, localStorage 저장·삭제
+3. **복사 / 공유** — 클립보드 복사, Web Share API, 트위터 intent 폴백
+4. **브라우저 미리보기** — 로컬 정적 서버에서 다음 명언·저장 동작 확인
+5. **테마 토글** — 라이트/다크 전환 버튼, `data-theme`, 선택값 저장
+6. **README 초안** — 기능·실행 방법 정리
+7. **문구 변경** — 푸터를 `© 2027 오늘의 명언. Made with 전종현 & Cursor`로, 저장 버튼을 **명언 추가**로 변경
+8. **GitHub 업로드** — `index.html`을 저장소 `camp365/vibe-1214-cursor-wisdom`에 반영
+9. **README 갱신** — 전체 작업 내용과 이력을 정리해 저장소에 반영
 
 ---
 
